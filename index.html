@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hwidiem Central - Church Database</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Nunito',Arial,sans-serif}body{margin:0;background:#F4F8FF;padding-bottom:80px}
+header{background:linear-gradient(135deg,#0B3D91,#1565C0);color:#fff;padding:20px 15px;text-align:center;border-radius:0 0 30px 30px;border-bottom:6px solid #FFC107}
+header h1{margin:5px 0;font-size:26px}header p{color:#FFEB3B;font-weight:800}
+#logoImg{width:95px;height:95px;object-fit:cover;border-radius:50%;border:4px solid #FFC107;background:#fff;display:block;margin:0 auto}
+.welcomeBanner{background:#fff;padding:15px;text-align:center;margin:15px;border-radius:20px;border:3px solid #FFC107}
+.welcomeBanner h2{margin:0;color:#0B3D91}.welcomeBanner p{margin:5px 0 0;color:#1565C0;font-weight:800}
+.appGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin:15px;padding:20px 12px;background:#fff;border-radius:25px;border:2px solid #E3F0FF;box-shadow:0 4px 15px rgba(11,61,145,.08)}
+.appIcon{text-align:center;cursor:pointer}
+.appIcon .iconBox{width:64px;height:64px;margin:0 auto;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.18);border:2px solid #fff}
+.appIcon:active .iconBox{transform:scale(.92)}
+.appIcon span{display:block;margin-top:6px;font-size:12px;font-weight:800;color:#0B3D91;line-height:1.15}
+.navBar{position:sticky;top:0;z-index:99;background:#0B3D91;padding:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:3px solid #FFC107}
+.navBar button{white-space:nowrap;width:auto;padding:10px 16px;border-radius:25px;background:#fff;color:#0B3D91;border:2px solid #FFC107}
+.card{background:#fff;margin:15px;padding:18px;border-radius:20px;box-shadow:0 4px 15px rgba(11,61,145,.08);border:2px solid #E3F0FF}
+input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #BBDEFB;border-radius:15px;font-size:15px;background:#F8FBFF;color:#0B3D91}
+#search{padding:16px;font-size:17px;border:3px solid #FFC107;background:#FFFDE7}
+button{width:100%;padding:13px;margin:6px 0;border:none;border-radius:15px;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:#1565C0}
+button.yellow{background:#FFC107;color:#0B3D91}button.red{background:#0B3D91}
+button.small{width:auto;padding:7px 12px;font-size:12px;margin:2px;border-radius:20px}
+#homeBtn{position:fixed;bottom:18px;right:18px;width:auto;z-index:9998;background:#FFC107;color:#0B3D91;border:3px solid #0B3D91;border-radius:30px;padding:13px 18px;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.stat{color:#fff;padding:16px;border-radius:18px;text-align:center;border:2px solid #FFC107}
+.stat b{font-size:26px;display:block}.stat span{font-size:12px;display:block}.stat.yellowBox{background:#FFC107;color:#0B3D91}
+table{width:100%;border-collapse:collapse;font-size:14px}th{padding:10px;background:#0B3D91;color:#fff}td{padding:9px;border-bottom:1px solid #E3F0FF}
+.hidden{display:none}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.birthdayBox{background:#FFF8E1;padding:15px;border-radius:20px;margin:15px;border:2px solid #FFC107}
+.attRow{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #E3F0FF}
+.attRow input[type=checkbox]{width:26px;height:26px}
+.sectionTitle{font-size:20px;color:#0B3D91;margin:0 0 10px;border-left:6px solid #FFC107;padding-left:10px}
+.memberPhoto{width:55px;height:55px;object-fit:cover;border-radius:50%;border:3px solid #FFC107;cursor:pointer}
+.photoPreview{width:90px;height:90px;object-fit:cover;border-radius:50%;border:3px solid #FFC107;display:none;margin:5px auto}
+.galleryGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.galleryItem{border:3px solid #FFC107;border-radius:18px;overflow:hidden}
+.galleryItem img{width:100%;height:130px;object-fit:cover;cursor:pointer;display:block}
+.galleryItem p{margin:0;padding:8px;font-size:13px;font-weight:800;color:#0B3D91;text-align:center}
+.galleryItem small{display:block;text-align:center;color:#666;font-size:11px}
+.dashGallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dashGallery img{width:100%;height:110px;object-fit:cover;border-radius:15px;border:3px solid #FFC107;cursor:pointer}
+@media(max-width:600px){.grid,.grid2{grid-template-columns:1fr 1fr}.galleryGrid,.dashGallery{grid-template-columns:1fr 1fr}.appIcon .iconBox{width:58px;height:58px;font-size:29px}}
+</style></head><body>
+<header><img id="logoImg" src="logo.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1705/1705979.png'">
+<h1>⛪ HWIDIEM CENTRAL 💒</h1><p>The Church of Pentecost ✨ Church Database</p></header>
+<div class="welcomeBanner"><h2>WELCOME TO HWIDIEM CENTRAL</h2><p>🙏 JESUS IS HERE 🙏</p></div>
+<div id="loginBox" class="card" style="max-width:420px;margin:30px auto;border:3px solid #FFC107">
+<h2 style="text-align:center;color:#0B3D91">🔐 Login</h2>
+<select id="role"><option>Admin</option><option>Pastor</option><option>Presiding Elder</option><option>Elder</option></select>
+<input type="password" id="pass" placeholder="Enter your password">
+<button onclick="showPass()" style="background:#fff;color:#0B3D91;border:2px solid #FFC107">👁️ Show / Hide</button>
+<button onclick="login()" class="yellow">LOGIN</button>
+<p id="loginMsg" style="color:#D32F2F;text-align:center;font-weight:700"></p></div>
+<div id="app" class="hidden">
+<button id="homeBtn" onclick="goDashboard()">🏠 Dashboard</button>
+<div class="card topbar"><div><b id="welcomeText" style="color:#0B3D91"></b><br><small id="syncStatus">Sync: Connecting...</small></div>
+<button class="red" style="width:auto" onclick="logout()">Logout</button></div>
+<div class="appGrid" id="mainDashboard">
+<div class="appIcon" onclick="openFeature(1,'membersCard')"><div class="iconBox" style="background:linear-gradient(135deg,#1565C0,#0B3D91)">👥</div><span>Members</span></div>
+<div class="appIcon" onclick="openFeature(1,'addCard')"><div class="iconBox" style="background:linear-gradient(135deg,#FFC107,#FF8F00)">➕</div><span>Add Member</span></div>
+<div class="appIcon" onclick="openFeature(1,'groupCard')"><div class="iconBox" style="background:linear-gradient(135deg,#7B1FA2,#4A148C)">📊</div><span>Grouping</span></div>
+<div class="appIcon" onclick="openFeature(1,'birthdayCard')"><div class="iconBox" style="background:linear-gradient(135deg,#EC407A,#AD1457)">🎂</div><span>Birthdays</span></div>
+<div class="appIcon" onclick="openFeature(2,'attCard')"><div class="iconBox" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)">✅</div><span>Attendance</span></div>
+<div class="appIcon" onclick="openFeature(2,'titheCard')"><div class="iconBox" style="background:linear-gradient(135deg,#FFC107,#F57F17)">💰</div><span>Tithes</span></div>
+<div class="appIcon" onclick="openFeature(2,'soulCard')"><div class="iconBox" style="background:linear-gradient(135deg,#00838F,#004D40)">🙏</div><span>Souls Won</span></div>
+<div class="appIcon" onclick="openFeature(3,'galleryUploadCard')"><div class="iconBox" style="background:linear-gradient(135deg,#0B3D91,#1565C0)">📸</div><span>Gallery <span id="galleryCountTop">0</span></span></div>
+<div class="appIcon" onclick="openFeature(1,'membersCard')"><div class="iconBox" style="background:linear-gradient(135deg,#25D366,#128C7E)">💬</div><span>WhatsApp</span></div>
+<div class="appIcon" onclick="openFeature(2,'settingsCard')"><div class="iconBox" style="background:linear-gradient(135deg,#546E7A,#263238)">⚙️</div><span>Settings</span></div>
+<div class="appIcon" onclick="exportBackup()"><div class="iconBox" style="background:linear-gradient(135deg,#5D4037,#3E2723)">⬇️</div><span>Backup</span></div>
+<div class="appIcon" onclick="logout()"><div class="iconBox" style="background:linear-gradient(135deg,#C62828,#7F0000)">🚪</div><span>Logout</span></div>
+</div>
+<div class="card" id="dashGalleryCard" style="border:3px solid #FFC107">
+<h2 class="sectionTitle">📸 Church Gallery - <span id="dashGalleryCount">0</span> Photos</h2>
+<div id="dashGallery" class="dashGallery"></div><p id="dashGalleryEmpty" style="text-align:center;color:#666">No pictures yet.</p>
+<button class="yellow" onclick="showPart(3)">📸 VIEW ALL GALLERY</button></div>
+<div class="navBar" id="navPart1"><button onclick="goTo('groupCard')">📊 Grouping</button><button onclick="goTo('addCard')">➕ Add Member</button><button onclick="goTo('membersCard')">👥 Members</button><button onclick="goDashboard()">🏠 Dashboard</button></div>
+<div class="navBar hidden" id="navPart2"><button onclick="goDashboard()">🏠 Dashboard</button><button onclick="goTo('attCard')">✅ Attendance</button><button onclick="goTo('titheCard')">💰 Tithes</button><button onclick="goTo('soulCard')">🙏 Souls</button><button onclick="goTo('settingsCard')">⚙️ Settings</button></div>
+<div class="navBar hidden" id="navGallery"><button onclick="goDashboard()">🏠 Dashboard</button><button onclick="goTo('galleryUploadCard')">➕ Add Photo</button></div>
+<div id="part3" class="hidden">
+<div class="card" id="galleryUploadCard"><h2 class="sectionTitle">📸 Add Photo</h2>
+<input id="gTitle" placeholder="Photo Title">
+<select id="gCategory"><option>Sunday Service</option><option>PEMEM Meeting</option><option>Women Ministry</option><option>Youth Meeting</option><option>Children Service</option><option>Other</option></select>
+<img id="gPreview" class="photoPreview" style="width:150px;height:150px;border-radius:15px">
+<input type="file" id="gPhoto" accept="image/*" onchange="previewGalleryPhoto(event)">
+<button class="yellow" onclick="addGalleryPhoto()">📸 SAVE PHOTO</button><p id="gMsg"></p></div>
+<div class="card"><h2 class="sectionTitle">📸 Gallery - <span id="galleryCount">0</span></h2>
+<div id="galleryGrid" class="galleryGrid"></div><p id="galleryEmpty">No photos yet.</p>
+<button onclick="goDashboard()">🏠 BACK TO DASHBOARD</button></div></div>
+<div id="part1">
+<div class="card"><div class="grid">
+<div class="stat" style="background:#0B3D91"><b id="cMembers">0</b><span>Total Members</span></div>
+<div class="stat" style="background:#1565C0"><b id="cSouls">0</b><span>Souls Won</span></div>
+<div class="stat yellowBox"><b id="cVisitors">0</b><span>Visitors</span></div>
+<div class="stat" style="background:#0B3D91"><b>GH₵ <span id="cTithe">0</span></b><span>Tithes</span></div></div></div>
+<div class="birthdayBox" id="birthdayCard"><h3 style="margin:0;color:#0B3D91">🎂 Birthdays</h3>
+<div id="todayBirthdays"></div><div id="weekBirthdays"></div><div id="monthBirthdays"></div></div>
+<div class="card" id="groupCard"><h2 class="sectionTitle">📊 Grouping</h2>
+<div id="churchGroupSummary" style="background:#FFF8E1;padding:12px;border-radius:15px;border:2px solid #FFC107;font-weight:bold;color:#0B3D91"></div>
+<div class="grid2" style="margin-top:10px">
+<div class="stat" style="background:#1565C0"><b id="gChildren">0</b><span>Children</span></div>
+<div class="stat yellowBox"><b id="gYouth">0</b><span>Youth</span></div>
+<div class="stat" style="background:#0B3D91"><b id="gAdult">0</b><span>Adult</span></div>
+<div class="stat" style="background:#0B3D91"><b id="gPememAll">0</b><span>PEMEM</span></div>
+<div class="stat yellowBox"><b id="gWomenAll">0</b><span>Women</span></div>
+<div class="stat" style="background:#1565C0"><b id="gOfficers">0</b><span>Officers</span></div></div></div>
+<div class="card" id="addCard"><h3 class="sectionTitle" id="formTitle">➕ Add Member</h3>
+<input id="mName" placeholder="Full Name *"><input id="mPhone" placeholder="Phone / WhatsApp">
+<img id="mPhotoPreview" class="photoPreview">
+<input type="file" id="mPhoto" accept="image/*" onchange="previewMemberPhoto(event)">
+<label>Birthday</label><input id="mBirthday" type="date" onchange="calcAge()">
+<label>Age</label><input id="mAge" type="number" oninput="calcMinistry()">
+<input id="mMinistry" readonly><input id="mGenderMinistry" readonly>
+<select id="mGender" onchange="calcMinistry()"><option>Male</option><option>Female</option></select>
+<select id="mPosition"><option>Member (No Position)</option><option>Pastor</option><option>Presiding Elder</option><option>Elder</option><option>Deacon</option><option>Deaconess</option><option>Choir Member</option><option>Usher</option><option>Secretary</option></select>
+<select id="mChurchGroup"><option value="">-- Apostle Group --</option><option>APOSTLE ADDISON GROUP</option><option>APOSTLE ARNAN GROUP</option><option>APOSTLE NTUMY GROUP</option><option>APOSTLE NYAMEKYE GROUP</option><option>DCNS HENRIETTA GROUP</option><option>ELD OBED ODAME GROUP</option><option>LAMUSA AGUMAH GROUP</option></select>
+<select id="mType"><option>Member</option><option>New Convert</option><option>Visitor</option><option>Child</option></select>
+<input id="mArea" placeholder="Area">
+<button id="saveBtn" onclick="addMember()">Save Member</button>
+<button class="red hidden" id="cancelEditBtn" onclick="cancelEdit()">Cancel Edit</button></div>
+<div class="card" id="membersCard">
+<select onchange="currentChurchGroup=this.value;render()"><option value="All">All Apostle Groups</option><option>APOSTLE ADDISON GROUP</option><option>APOSTLE ARNAN GROUP</option><option>APOSTLE NTUMY GROUP</option><option>APOSTLE NYAMEKYE GROUP</option><option>DCNS HENRIETTA GROUP</option><option>ELD OBED ODAME GROUP</option><option>LAMUSA AGUMAH GROUP</option></select>
+<input id="search" placeholder="🔍 Search name" oninput="render()">
+<div style="overflow-x:auto"><table><thead><tr><th>Photo</th><th>Name</th><th>Phone</th><th>Age</th><th>Group</th><th>Position</th><th>Apostle Group</th><th>Birthday</th><th>Action</th></tr></thead>
+<tbody id="memberList"></tbody></table></div>
+<h3>Tithes</h3><div id="titheList"></div><h3>Souls</h3><div id="soulList"></div></div>
+</div>
+<div id="part2" class="hidden">
+<div class="card" id="attCard"><h2 class="sectionTitle">✅ Attendance</h2>
+<input id="attDate" type="date"><select id="attService"><option>Sunday Service</option><option>Wednesday Bible Study</option><option>Friday Prayer Meeting</option><option>PEMEM Meeting</option><option>Women Ministry Meeting</option><option>Youth Meeting</option></select>
+<button onclick="markAllAtt(true)">Mark All</button>
+<input id="attSearch" placeholder="Search" oninput="renderAttendanceList()">
+<p><b>Present: <span id="attTotal">0</span></b></p>
+<div id="attList" style="max-height:400px;overflow-y:auto"></div>
+<button class="yellow" onclick="saveAttendance()">SAVE ATTENDANCE</button><div id="attHistory"></div></div>
+<div class="card" id="titheCard"><h3 class="sectionTitle">💰 Tithe</h3>
+<input id="tName" placeholder="Name"><input id="tAmount" type="number" placeholder="Amount">
+<select id="tType"><option>Tithe</option><option>Offering</option></select>
+<button class="yellow" onclick="addTithe()">Save Tithe</button></div>
+<div class="card" id="soulCard"><h3 class="sectionTitle">🙏 Souls</h3>
+<input id="sName" placeholder="Name"><input id="sPhone" placeholder="Phone"><input id="sWonBy" placeholder="Won by">
+<button onclick="addSoul()">Save Soul</button></div>
+<div class="card" id="settingsCard"><h3 class="sectionTitle">⚙️ Settings</h3>
+<button class="yellow" onclick="exportBackup()">⬇️ BACKUP</button>
+<input type="file" accept=".json" onchange="importBackup(event)"></div>
+</div></div>
+<div id="photoModal" onclick="this.style.display='none'" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);z-index:9999;text-align:center;padding-top:50px">
+<img id="bigPhoto" style="width:90%;max-width:360px;border-radius:20px;border:5px solid #FFC107">
+<p id="bigPhotoName" style="color:#fff;font-size:22px;font-weight:bold"></p><p id="bigPhotoInfo" style="color:#FFEB3B"></p></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+var PASSWORDS={Admin:"Danso1234",Pastor:"pastor123","Presiding Elder":"elder123",Elder:"church123"};
+function showPass(){var p=document.getElementById('pass');p.type=p.type==="password"?"text":"password";}
+function login(){var r=document.getElementById('role').value;var p=document.getElementById('pass').value.trim();
+if(p===PASSWORDS[r]){document.getElementById('loginBox').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+document.getElementById('welcomeText').innerText="Welcome, "+r;render();renderAttendanceList();showPart(1);
+history.replaceState({page:"dashboard"},"","#dashboard");}
+else{document.getElementById('loginMsg').innerText="Wrong password for "+r;}}
+function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');window.scrollTo(0,0);}
+function openFeature(part,id){showPart(part);history.pushState({page:id},"","#"+id);setTimeout(function(){goTo(id);},150);}
+function goDashboard(){showPart(1);history.pushState({page:"dashboard"},"","#dashboard");setTimeout(function(){goTo('mainDashboard');},150);}
+window.onpopstate=function(){if(!document.getElementById('app').classList.contains('hidden')){showPart(1);setTimeout(function(){goTo('mainDashboard');},150);}};
+var firebaseConfig={apiKey:"AIzaSyD0MFktoybclDbmTA9XOZwnyweaatl7PY",authDomain:"hwidiemcentral-data.firebaseapp.com",databaseURL:"https://hwidiemcentral-data-default-rtdb.firebaseio.com",projectId:"hwidiemcentral-data",storageBucket:"hwidiemcentral-data.firebasestorage.app",messagingSenderId:"58782134202",appId:"1:58782134202:web:e7c9aa6a0c1457a2b2b783"};
+var db=null,useFirebase=false,firebaseLoaded=false;
+try{firebase.initializeApp(firebaseConfig);db=firebase.database();useFirebase=true;}catch(e){}
+var data={members:[],tithes:[],souls:[],attendance:[],gallery:[]};
+try{var saved=JSON.parse(localStorage.getItem('hwidiem_db')||'null');if(saved)data=saved;}catch(e){}
+["members","tithes","souls","attendance","gallery"].forEach(function(k){if(!Array.isArray(data[k]))data[k]=[];});
+var currentChurchGroup="All",editingIndex=-1,attChecked={},tempPhoto="",tempGalleryPhoto="";
+function cleanName(n){return String(n||"").trim().toLowerCase();}
+function getAgeGroup(a){a=parseInt(a);return isNaN(a)?"":a<=13?"Children Ministry":a<=35?"Youth Ministry":"Adult Ministry";}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function sortAZ(){data.members.sort(function(a,b){return String(a.name||"").localeCompare(String(b.name||""));});}
+var NEW56=["Juliana Ampofowah","Alice Maanu Boadi","Juliana Sekyim","Gifty Gariba","Abena Pokua Menokpor","Linda Amissah","Appiah Sarah","Jennifer Fosuah Antwi","Cynthia Ziaba","Ruth Kanduloy","Deborah Odame","Beatrice Pokuah","Stephanie Asieduaa","Hilda Sarpong Amponsah","Rose Biafrah","Akua Antwiwaa","Effah Isaac","Collins Amoah","Eric Mensah Beniako","Christiana Agyemang Kyeremeh","Lawrencia Agumah Asuamah","Grace Larbi","Achiaa Paulina","Esther Aboagye","Mavis Duah","Matilda Batimani","Afia Nefamu","Agartha Donkor","Lamisi Salifu","Yamoah Ramon","Glenn Amoako Acheampong","Regga Appiah Foe","Victoria Mensah","Victoria Amoah Mensah","Osei Agyeiwaa Esther","Veronica Ofori Adjei","Esther Boateng","Gifty Henewaa","Mavis Atimono","Deborah Twum","Asante Joseph","Daniel Appau","Ebenezer Attah","Acheampong Victoria","Agyeiwaa Faustina","Achiamaa Afia","Regina Sroda","Aziano Rose","Alimatu Abdulai","Bawa Bernice","Comfort Amoako","Comfort Yaa Mensah","Oteng Freda","Mavis Azilla","Boateng Barbara","Amankwaah Magereth"];
+var MALE={"Effah Isaac":1,"Collins Amoah":1,"Eric Mensah Beniako":1,"Yamoah Ramon":1,"Glenn Amoako Acheampong":1,"Asante Joseph":1,"Daniel Appau":1,"Ebenezer Attah":1};
+NEW56.forEach(function(nm){if(!data.members.some(function(m){return cleanName(m.name)===cleanName(nm);})){
+data.members.push({name:nm,photo:"",phone:"",birthday:"",age:"",gender:MALE[nm]?"Male":"Female",position:"Member (No Position)",churchGroup:"",groupLeader:"",type:"Member",area:""});}});
+var GROUP_MAP={};
+function mapGroup(names,group){names.forEach(function(n){GROUP_MAP[n]=group;});}
+mapGroup(NEW56.slice(0,8),"APOSTLE ADDISON GROUP");mapGroup(NEW56.slice(8,16),"APOSTLE ARNAN GROUP");
+mapGroup(NEW56.slice(16,24),"APOSTLE NTUMY GROUP");mapGroup(NEW56.slice(24,32),"APOSTLE NYAMEKYE GROUP");
+mapGroup(NEW56.slice(32,40),"DCNS HENRIETTA GROUP");mapGroup(NEW56.slice(40,48),"ELD OBED ODAME GROUP");
+mapGroup(NEW56.slice(48,56),"LAMUSA AGUMAH GROUP");
+var GROUP_LEADERS={"APOSTLE ADDISON GROUP":"Eld. Owusu Ansah / Dcns Sandra Osei","APOSTLE ARNAN GROUP":"Eld Daniel Appau","APOSTLE NTUMY GROUP":"Eld. Adu Boateng","APOSTLE NYAMEKYE GROUP":"Eld. Ofori Adjei","DCNS HENRIETTA GROUP":"Dcns Henrietta","ELD OBED ODAME GROUP":"Eld Obed Odame","LAMUSA AGUMAH GROUP":"Lamusa Agumah"};
+function applyChurchGroups(){data.members.forEach(function(m){
+m.name=m.name||"";m.photo=m.photo||"";m.phone=m.phone||"";m.birthday=m.birthday||"";m.age=m.age||"";
+m.gender=m.gender||"Male";m.position=m.position||"Member (No Position)";m.type=m.type||"Member";m.area=m.area||"";
+var g=GROUP_MAP[m.name];if(g)m.churchGroup=g;
+m.churchGroup=m.churchGroup||"";m.groupLeader=GROUP_LEADERS[m.churchGroup]||"";});}
+applyChurchGroups();
+function compress(file,maxW,cb){var r=new FileReader();r.onload=function(e){var img=new Image();img.onload=function(){var w=img.width,h=img.height;if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.5));};img.src=e.target.result;};r.readAsDataURL(file);}
+function save(){sortAZ();applyChurchGroups();
+var cleanData=JSON.parse(JSON.stringify(data));data=cleanData;
+try{localStorage.setItem('hwidiem_db',JSON.stringify(cleanData));}catch(e){
+try{var local=JSON.parse(JSON.stringify(cleanData));local.gallery=[];localStorage.setItem('hwidiem_db',JSON.stringify(local));}catch(e2){}}
+if(useFirebase&&firebaseLoaded){
+var payload={};payload.data=cleanData;payload.passwords=PASSWORDS;
+try{db.ref('hwidiem_central').set(payload).then(function(){
+document.getElementById('syncStatus').innerText="Sync: Saved ✅";
+}).catch(function(err){alert("Firebase save failed: "+err.message);});
+}catch(err){alert("Firebase save failed: "+err.message);}}
+render();}
+if(useFirebase){
+db.ref('hwidiem_central').on('value',function(snap){
+var v=snap.val();firebaseLoaded=true;
+if(v&&v.data){
+var localMembers=data.members.slice();var localGallery=data.gallery.slice();
+data=v.data;
+["members","tithes","souls","attendance","gallery"].forEach(function(k){if(!Array.isArray(data[k]))data[k]=[];});
+localMembers.forEach(function(lm){if(!data.members.some(function(m){return cleanName(m.name)===cleanName(lm.name);})){data.members.push(lm);}});
+if(data.gallery.length===0&&localGallery.length>0)data.gallery=localGallery;
+applyChurchGroups();render();renderAttendanceList();}
+document.getElementById('syncStatus').innerText="Sync: Connected ✅";
+},function(){firebaseLoaded=true;});}
+function showPart(n){
+document.getElementById('part1').classList.toggle('hidden',n!==1);
+document.getElementById('part2').classList.toggle('hidden',n!==2);
+document.getElementById('part3').classList.toggle('hidden',n!==3);
+document.getElementById('navPart1').classList.toggle('hidden',n!==1);
+document.getElementById('navPart2').classList.toggle('hidden',n!==2);
+document.getElementById('navGallery').classList.toggle('hidden',n!==3);
+document.getElementById('dashGalleryCard').style.display=n===1?"block":"none";
+renderGallery();}
+function goTo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function openPhoto(u,n,i){if(!u)return;bigPhoto.src=u;bigPhotoName.innerText=n;bigPhotoInfo.innerText=i||"";photoModal.style.display='block';}
+function openGalleryPhoto(i){var g=data.gallery[i];if(g)openPhoto(g.photo,g.title,g.category);}
+function openMemberPhoto(i){var m=data.members[i];if(m)openPhoto(m.photo,m.name,m.position);}
+function previewGalleryPhoto(e){var f=e.target.files[0];if(f)compress(f,560,function(c){tempGalleryPhoto=c;gPreview.src=c;gPreview.style.display="block";gMsg.innerText="Ready - click SAVE";});}
+function addGalleryPhoto(){if(!tempGalleryPhoto)return alert("Choose photo first");
+data.gallery.unshift({title:gTitle.value||"Church Photo",category:gCategory.value,photo:tempGalleryPhoto,date:new Date().toLocaleDateString()});
+tempGalleryPhoto="";gPhoto.value="";gPreview.style.display="none";save();goDashboard();}
+function deleteGalleryPhoto(i){if(confirm("Delete photo?")){data.gallery.splice(i,1);save();}}
+function renderGallery(){
+galleryCount.innerText=data.gallery.length;galleryCountTop.innerText=data.gallery.length;dashGalleryCount.innerText=data.gallery.length;
+dashGalleryEmpty.style.display=data.gallery.length?"none":"block";
+dashGallery.innerHTML=data.gallery.slice(0,6).map(function(g){return '<img src="'+g.photo+'" onclick="openGalleryPhoto('+data.gallery.indexOf(g)+')">';}).join("");
+galleryEmpty.style.display=data.gallery.length?"none":"block";
+galleryGrid.innerHTML=data.gallery.map(function(g,i){return '<div class="galleryItem"><img src="'+g.photo+'" onclick="openGalleryPhoto('+i+')"><p>'+esc(g.title)+'</p><small>'+esc(g.category)+'</small><button class="small red" style="width:100%" onclick="deleteGalleryPhoto('+i+')">Delete</button></div>';}).join("");}
+function previewMemberPhoto(e){var f=e.target.files[0];if(f)compress(f,360,function(c){tempPhoto=c;mPhotoPreview.src=c;mPhotoPreview.style.display="block";});}
+function calcAge(){if(!mBirthday.value)return;var b=new Date(mBirthday.value),t=new Date(),a=t.getFullYear()-b.getFullYear();mAge.value=a;calcMinistry();}
+function calcMinistry(){mMinistry.value=getAgeGroup(mAge.value);mGenderMinistry.value=(mGender.value==="Male"?"PEMEM":"Women")+" + "+mMinistry.value;}
+function whatsappMember(i){var m=data.members[i];var phone=String(m.phone||"").replace(/\D/g,"");
+if(!phone)return alert("No phone for "+m.name+". Edit and add phone.");
+if(phone.indexOf("0")===0)phone="233"+phone.slice(1);
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent("Hello "+m.name+", greetings from HWIDIEM CENTRAL 🙏"),"_blank");}
+function editMember(i){var m=data.members[i];editingIndex=i;showPart(1);
+mName.value=m.name||"";mPhone.value=m.phone||"";mBirthday.value=m.birthday||"";mAge.value=m.age||"";
+mGender.value=m.gender||"Male";mPosition.value=m.position||"Member (No Position)";mChurchGroup.value=m.churchGroup||"";
+mType.value=m.type||"Member";mArea.value=m.area||"";tempPhoto=m.photo||"";
+formTitle.innerText="Edit Member";saveBtn.innerText="UPDATE";cancelEditBtn.classList.remove('hidden');
+setTimeout(function(){goTo('addCard');},150);}
+function cancelEdit(){editingIndex=-1;mName.value="";mPhone.value="";tempPhoto="";formTitle.innerText="Add Member";saveBtn.innerText="Save Member";cancelEditBtn.classList.add('hidden');}
+function deleteMember(i){if(confirm("Delete?")){data.members.splice(i,1);save();}}
+function addMember(){var name=mName.value.trim();if(!name)return alert("Enter name");
+var nd={name:name,photo:tempPhoto||"",phone:mPhone.value||"",birthday:mBirthday.value||"",age:mAge.value||"",gender:mGender.value||"Male",position:mPosition.value||"Member (No Position)",churchGroup:mChurchGroup.value||"",groupLeader:"",type:mType.value||"Member",area:mArea.value||""};
+if(editingIndex>=0)data.members[editingIndex]=nd;else{
+if(data.members.some(function(m){return cleanName(m.name)===cleanName(name);}))return alert("Already exists");
+data.members.unshift(nd);}
+cancelEdit();save();alert("Saved! Check Sync: Saved");}
+function addTithe(){data.tithes.unshift({name:tName.value||"",amount:parseFloat(tAmount.value)||0,type:tType.value||"Tithe"});save();}
+function addSoul(){data.souls.unshift({name:sName.value||"",phone:sPhone.value||"",wonBy:sWonBy.value||""});save();}
+function markAllAtt(v){data.members.forEach(function(m){attChecked[m.name]=v;});renderAttendanceList();}
+function renderAttendanceList(){
+var q=String(attSearch.value||"").toLowerCase();
+attTotal.innerText=data.members.filter(function(m){return attChecked[m.name];}).length;
+attList.innerHTML=data.members.filter(function(m){return String(m.name).toLowerCase().indexOf(q)>-1;}).map(function(m){
+var i=data.members.indexOf(m);
+return '<div class="attRow"><span><b>'+esc(m.name)+'</b><br><small>'+esc(m.churchGroup||"")+'</small></span><input type="checkbox" '+(attChecked[m.name]?"checked":"")+' onchange="attChecked[data.members['+i+'].name]=this.checked;renderAttendanceList()"></div>';}).join("");
+attHistory.innerHTML=data.attendance.map(function(a){return '<p>'+a.date+' '+esc(a.service)+' Total '+a.total+'</p>';}).join("");}
+function saveAttendance(){var p=data.members.filter(function(m){return attChecked[m.name];});
+data.attendance.unshift({date:attDate.value||"",service:attService.value||"",total:p.length,names:p.map(function(m){return m.name;})});save();renderAttendanceList();}
+function exportBackup(){var obj={};obj.data=data;var text=JSON.stringify(obj);
+var blob=new Blob([text]);var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hwidiem-BACKUP.json';a.click();}
+function importBackup(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){data=JSON.parse(ev.target.result).data;save();};r.readAsText(f);}
+function render(){sortAZ();applyChurchGroups();
+cMembers.innerText=data.members.length;cSouls.innerText=data.souls.length;cVisitors.innerText=data.souls.length;
+cTithe.innerText=data.tithes.reduce(function(a,b){return a+(Number(b.amount)||0);},0);
+gChildren.innerText=data.members.filter(function(m){return getAgeGroup(m.age)==="Children Ministry";}).length;
+gYouth.innerText=data.members.filter(function(m){return getAgeGroup(m.age)==="Youth Ministry";}).length;
+gAdult.innerText=data.members.filter(function(m){return getAgeGroup(m.age)==="Adult Ministry";}).length;
+gPememAll.innerText=data.members.filter(function(m){return m.gender==="Male";}).length;
+gWomenAll.innerText=data.members.filter(function(m){return m.gender==="Female";}).length;
+gOfficers.innerText=data.members.filter(function(m){return ["Pastor","Presiding Elder","Elder","Deacon","Deaconess"].indexOf(m.position)>-1;}).length;
+churchGroupSummary.innerHTML=Object.keys(GROUP_LEADERS).map(function(g){
+return g+" ("+data.members.filter(function(m){return m.churchGroup===g;}).length+") - "+GROUP_LEADERS[g];}).join("<br>");
+var today=new Date();
+var week=data.members.filter(function(m){if(!m.birthday)return false;var p=m.birthday.split('-');
+var d=new Date(today.getFullYear(),parseInt(p[1])-1,parseInt(p[2]));
+var diff=Math.round((d-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
+return diff>=0&&diff<=7;});
+todayBirthdays.innerHTML="Birthday Today: "+(week.filter(function(m){return m.birthday.slice(5)===String(today.getMonth()+1).padStart(2,'0')+"-"+String(today.getDate()).padStart(2,'0');}).map(function(m){return esc(m.name);}).join(", ")||"None");
+weekBirthdays.innerHTML=week.length?"<b>🎂 Birthday This Week:</b><br>"+week.map(function(m){
+return "🎉 "+esc(m.name)+" - "+m.birthday.slice(5)+' <button class="small" style="background:#25D366" onclick="whatsappMember('+data.members.indexOf(m)+')">WhatsApp</button>';}).join("<br>"):"No birthday this week.";
+monthBirthdays.innerHTML="";
+var q=String(search.value||"").toLowerCase();
+memberList.innerHTML=data.members.filter(function(m){
+return String(m.name).toLowerCase().indexOf(q)>-1&&(currentChurchGroup==="All"||m.churchGroup===currentChurchGroup);})
+.map(function(m){var i=data.members.indexOf(m);
+return '<tr><td>'+(m.photo?'<img src="'+m.photo+'" class="memberPhoto" onclick="openMemberPhoto('+i+')">':'👤')+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.phone)+'</td><td>'+esc(m.age||"-")+'</td><td>'+getAgeGroup(m.age)+'</td><td>'+esc(m.position)+'</td><td><b>'+esc(m.churchGroup||"-")+'</b></td><td>'+esc(m.birthday||"-")+'</td><td><button class="small" style="background:#25D366" onclick="whatsappMember('+i+')">WhatsApp</button><button class="small yellow" onclick="editMember('+i+')">Edit</button><button class="small red" onclick="deleteMember('+i+')">Del</button></td></tr>';}).join("");
+titheList.innerHTML=data.tithes.map(function(t){return esc(t.name)+" GH₵ "+t.amount;}).join("<br>");
+soulList.innerHTML=data.souls.map(function(s){return esc(s.name);}).join("<br>");
+renderGallery();}
+attDate.value=new Date().toISOString().slice(0,10);
+render();renderAttendanceList();
+</script></body></html>
