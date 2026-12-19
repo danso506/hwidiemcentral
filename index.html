@@ -25,6 +25,15 @@
 .section-heading h2,.panel h2,.stat-title,.ministry h3{color:#123b9c}
 .hero-identity{display:flex;align-items:center;gap:14px}
 .hero-logo{width:76px;height:76px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #ffce22;box-shadow:0 3px 12px #071d5938;flex:none}
+.gallery-empty{display:flex;align-items:center;gap:16px;padding:20px;border:1px dashed #b6c9f3;border-radius:12px;background:#f4f8ff}
+.gallery-empty .stat-icon{width:48px;height:48px;flex:none;background:#fff3be;color:#795500}
+.gallery-empty strong{color:#123b9c}.gallery-empty p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.photo-tile{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden;text-align:left;padding:0;color:var(--ink)}
+.photo-tile img{width:100%;height:155px;object-fit:cover;display:block}.photo-tile span{display:block;padding:10px;font-weight:650;font-size:14px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:16px;max-width:min(90vw,800px);color:var(--ink)}
+dialog::backdrop{background:#102d51bb}dialog img{display:block;max-width:100%;max-height:70vh;margin:10px auto;border-radius:8px}
+.dialog-close{display:block;margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:6px 12px}
 @media(max-width:550px){.hero-logo{width:60px;height:60px}}
 </style>
 </head>
@@ -38,6 +47,7 @@
     <a class="nav-link active" href="#home"><span class="ico" data-icon="dashboard"></span>Home</a>
     <a class="nav-link" href="#worship"><span class="ico" data-icon="cross"></span>Worship</a>
     <a class="nav-link" href="#ministries"><span class="ico" data-icon="groups"></span>Ministries</a>
+    <a class="nav-link" href="#gallery"><span class="ico" data-icon="gallery"></span>Church gallery</a>
     <a class="nav-link" href="#about"><span class="ico" data-icon="book"></span>About us</a>
     <a class="nav-link" href="#visit"><span class="ico" data-icon="pin"></span>Plan a visit</a>
   </nav>
@@ -65,6 +75,8 @@
           <a class="quick-item" href="#bible"><span class="quick-icon tone-green" data-icon="book"></span><span><strong>Bible study</strong><small>Study the Word</small></span></a>
           <a class="quick-item" href="#prayer"><span class="quick-icon tone-purple" data-icon="heart"></span><span><strong>Prayer meeting</strong><small>Gather in prayer</small></span></a>
           <a class="quick-item" href="#ministries"><span class="quick-icon tone-gold" data-icon="groups"></span><span><strong>Ministries</strong><small>Find fellowship</small></span></a>
+          <a class="quick-item" href="#gallery"><span class="quick-icon tone-gold" data-icon="gallery"></span><span><strong>Church gallery</strong><small>View church photos</small></span></a>
+          <a class="quick-item" href="#about"><span class="quick-icon" data-icon="book"></span><span><strong>About us</strong><small>Our church family</small></span></a>
         </div>
       </section>
       <section class="panel"><div class="panel-title"><div><h2>Worship gatherings</h2><p>Service information</p></div><span class="stat-icon tone-gold" data-icon="calendar"></span></div>
@@ -81,6 +93,10 @@
         <article class="panel ministry"><span class="stat-icon tone-gold" data-icon="book"></span><h3>Children’s Ministry</h3><p>Church gatherings for children.</p></article>
       </div>
     </section>
+    <section class="lower panel section-block" id="gallery">
+      <div class="panel-title"><div><h2>Church gallery</h2><p>Photos from church services and activities</p></div><span class="stat-icon tone-gold" data-icon="gallery"></span></div>
+      <div id="gallery-content"><div class="gallery-empty"><span class="stat-icon" data-icon="gallery"></span><div><strong>Church photos coming soon</strong><p>Photos of our church gatherings will appear here.</p></div></div></div>
+    </section>
     <section class="lower panel section-block" id="about"><div class="panel-title"><div><h2>About us</h2><p>Hwidiem Central</p></div></div><p class="subtle">Hwidiem Central is an assembly of The Church of Pentecost. Our church community gathers for worship, Bible study, prayer and ministry fellowship.</p></section>
     <section class="lower section-block" id="visit"><div class="section-heading"><h2>Plan your visit</h2></div>
       <div class="visit-grid"><article class="panel"><span class="stat-icon" data-icon="pin"></span><h3 style="margin-top:12px">Location</h3><p>Address to be confirmed.</p></article>
@@ -90,6 +106,7 @@
   </div>
 </main>
 </div>
+<dialog id="photoViewer"><button class="dialog-close" id="closePhoto">Close</button><img id="viewPhoto" alt=""><p id="photoCaption"></p></dialog>
 <script>
 const paths={
 dashboard:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/>',
@@ -100,6 +117,7 @@ pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" c
 calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
 heart:'<path d="M12 21 4.5 13.5a5 5 0 0 1 7.5-6.6 5 5 0 0 1 7.5 6.6z"/>',
 phone:'<path d="M5 3h4l2 5-3 2q2 5 6 7l2-3 5 2v4C11 23 1 13 5 3z"/>'
+ ,gallery:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/>'
 };
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[el.dataset.icon]||'')+'</svg>';});
 const now=new Date();document.getElementById('date').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});document.getElementById('year').textContent=now.getFullYear();
@@ -114,6 +132,21 @@ function selectSection(){
   side.classList.remove('open');menu.setAttribute('aria-expanded','false');
 }
 window.addEventListener('hashchange',selectSection);links.forEach(a=>a.addEventListener('click',()=>{side.classList.remove('open');menu.setAttribute('aria-expanded','false');}));selectSection();
+// Add approved public photos here as embedded image data and a caption.
+const galleryPhotos=[];
+const galleryContent=document.getElementById('gallery-content'),viewer=document.getElementById('photoViewer');
+if(galleryPhotos.length){
+  const grid=document.createElement('div');grid.className='photo-grid';
+  galleryPhotos.forEach(photo=>{
+    const tile=document.createElement('button');tile.className='photo-tile';tile.type='button';
+    const img=document.createElement('img');img.src=photo.src;img.alt=photo.caption;
+    const caption=document.createElement('span');caption.textContent=photo.caption;
+    tile.append(img,caption);grid.append(tile);
+    tile.addEventListener('click',()=>{const image=document.getElementById('viewPhoto');image.src=photo.src;image.alt=photo.caption;document.getElementById('photoCaption').textContent=photo.caption;viewer.showModal();});
+  });
+  galleryContent.replaceChildren(grid);
+}
+document.getElementById('closePhoto').addEventListener('click',()=>viewer.close());
 </script>
 </body>
 </html>
